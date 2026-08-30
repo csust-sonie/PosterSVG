@@ -1,0 +1,2 @@
+sample_id,gt_svg,pred_svg,gt_image,pred_image
+example_001,examples/gt/example_001.svg,examples/pred/example_001.svg,examples/gt/example_001.png,examples/pred/example_001.png

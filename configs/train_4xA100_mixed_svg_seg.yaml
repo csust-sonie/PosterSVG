@@ -1,0 +1,74 @@
+model_name_or_path: /data1/fangsc/liuzq/Qwen3-VL-8B-Instruct
+trust_remote_code: true
+
+template: qwen3_vl_nothink
+enable_thinking: false
+
+stage: sft
+do_train: true
+finetuning_type: lora
+
+# Keep LoRA on Qwen text stack only. SAM projector + decoder are auto-added
+# as trainable modules_to_save by the custom loader.
+lora_target: q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj
+lora_rank: 64
+lora_alpha: 128
+lora_dropout: 0.0
+freeze_vision_tower: true
+
+use_sam_head: true
+sam_model_name_or_path: /data1/fangsc/liuzq/sam2-hiera-small
+seg_loss_weight: 1.0
+seg_bce_weight: 2.0
+seg_dice_weight: 5.0
+seg_backprop_scale: 0.1
+freeze_sam_prompt_encoder: true
+
+dataset: poster_dom_train_mixed_svg_seg
+dataset_dir: data
+cutoff_len: 4096
+packing: false
+overwrite_cache: false
+preprocessing_num_workers: 16
+dataloader_num_workers: 0
+
+image_max_pixels: 1048576
+image_min_pixels: 65536
+video_max_pixels: 65536
+video_min_pixels: 256
+
+output_dir: /data1/fangsc/liuzq/LLaMA-Factory/saves/Qwen3-VL-8B-Instruct/lora/4xA100_train_mixed_svg_seg_v1
+logging_steps: 5
+save_steps: 500
+plot_loss: true
+overwrite_output_dir: false
+resume_from_checkpoint: null
+
+per_device_train_batch_size: 1
+# 4 GPUs * 1 sample/GPU * 20 grad accum = effective global batch 80.
+gradient_accumulation_steps: 20
+learning_rate: 5.0e-5
+seg_projector_lr: 3.0e-4
+sam_mask_decoder_lr: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+weight_decay: 0.0
+optim: adamw_torch
+ddp_timeout: 180000000
+
+bf16: true
+flash_attn: auto
+gradient_checkpointing: true
+max_grad_norm: 1.0
+report_to: none
+seg_loss_warmup_ratio: 0.1
+seg_loss_warmup_start_scale: 0.1
+
+# Preserve prebuilt curriculum order.
+disable_shuffling: true
+group_by_length: false
+ddp_find_unused_parameters: false
+
+# cd /data1/fangsc/liuzq/LLaMA-Factory
+# FORCE_TORCHRUN=1 NPROC_PER_NODE=4 llamafactory-cli train train_4xA100_mixed_svg_seg.yaml

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 620">
+  <image bbox="[0, 0, 1024, 620]" data-role="complex_decor" data-order="0" href="__IMAGE__"/>
+  <text bbox="[659, 92, 960, 128]" data-role="text" data-order="1"/>
+  <text bbox="[424, 184, 960, 388]" data-role="text" data-order="2"/>
+  <rect bbox="[486, 420, 958, 460]" data-role="simple_decor" data-order="3"/>
+  <text bbox="[492, 424, 950, 450]" data-role="text" data-order="4"/>
+</svg>

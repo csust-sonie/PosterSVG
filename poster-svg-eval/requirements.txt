@@ -1,0 +1,9 @@
+numpy
+Pillow
+lxml
+CairoSVG
+torch
+torchvision
+lpips
+transformers
+scikit-image
